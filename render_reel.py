@@ -47,7 +47,10 @@ def wrap(text, f, width, tracking=0):
 
 
 def text_w(t, f, tracking=0):
-    return f.getlength(t) + tracking * max(0, len(t) - 1)
+    if not tracking:
+        return f.getlength(t)
+    # draw_tracked places glyphs one by one (no kerning), so measure the same way
+    return sum(f.getlength(ch) for ch in t) + tracking * max(0, len(t) - 1)
 
 
 def draw_tracked(d, xy, t, f, fill, tracking=0):
